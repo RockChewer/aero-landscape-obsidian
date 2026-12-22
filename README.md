@@ -48,6 +48,8 @@ A glossy glass Obsidian theme with blue sky above and green land below. Frosted 
 
 ## Install
 
+**In Obsidian:** go to Settings > Appearance > Themes > Manage, search for **Aero Landscape**, then install and use it.
+
 **Manually:** copy `theme.css` and `manifest.json` into `<your vault>/.obsidian/themes/Aero Landscape/`, then pick Aero Landscape under Settings > Appearance > Themes.
 
 ## Credits
