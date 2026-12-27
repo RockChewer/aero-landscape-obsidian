@@ -43,8 +43,6 @@ A glossy glass Obsidian theme with blue sky above and green land below. Frosted 
 - **Accent color:** the theme uses its own sky blues and grass greens.
 - **Fonts:** Verdana by name, with DejaVu Sans as the Linux fallback. No fonts are embedded in this theme.
 - **Plugins:** Kanban, Calendar, Tasks, Dataview, Omnisearch, Admonition, Linter, Style Settings, Hover Editor, Editing Toolbar, Spaced Repetition, Git, File Explorer Note Count, Better Word Count and Dragger are styled to match.
-- **Tested and used on:** Desktop Linux Mint.
-    - *Windows, macOS, iOS and Android should work but haven't been tested yet.*
 
 ## Install
 
