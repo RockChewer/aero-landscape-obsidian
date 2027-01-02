@@ -61,6 +61,12 @@ settings:
         type: class-toggle
         default: false
     -
+        id: cl-no-mobile-land
+        title: Turn off the phone and tablet sidebar landscape
+        description: The sidebars on phones and tablets go back to a plain colour. The landscape is on by default.
+        type: class-toggle
+        default: false
+    -
         id: cl-image-frame
         title: Image frames
         type: class-select
@@ -1535,6 +1541,11 @@ input[type="range"].slider:not(#cl) { background-color: #dbe6ee; --slider-fill-b
 /* Hover Editor: fade long titles themselves, not with a coloured block */
 .popover.hover-editor .popover-title:not(#cl)::after { background: none; }
 .popover.hover-editor .popover-title:not(#cl) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); }
+/* canvas: a rounded corner that clips a zoomed card makes the app draw the card once and rescale it, which looks fuzzy at some screen scalings. The card's frame and the pane keep their rounded look without clipping */
+.canvas-node-content.markdown-embed:not(#cl) { border-radius: 0; }
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="canvas"]:not(#cl) { overflow: visible; }
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="canvas"] :is(.view-content, .canvas-wrapper):not(#cl) { background-color: transparent; }
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="canvas"] > .view-header:not(#cl) { border-top-right-radius: 9px; }
 
 /* --- Aero Landscape (made by clland.py) --- */
 .theme-light {
@@ -1569,7 +1580,8 @@ input[type="range"].slider:not(#cl) { background-color: #dbe6ee; --slider-fill-b
     var(--cl-grass-field) left bottom / auto 31% repeat-x,
     var(--cl-hills) center bottom / 100% 56% no-repeat,
     var(--cl-clouds) left top / 1400px auto repeat-x,
-    linear-gradient(#7f95dc, #93a8e6 25%, #b3c3f0 45%, #d6e0f8 56%, #eef2fc 62%, #4ea84a);
+    var(--cl-sky);
+  --cl-sky: linear-gradient(#7f95dc, #93a8e6 25%, #b3c3f0 45%, #d6e0f8 56%, #eef2fc 62%, #4ea84a);
   --cl-glass: linear-gradient(rgba(240,246,254,.72), rgba(205,220,247,.6) 45%, rgba(210,238,210,.5));
   --cl-glass-top: linear-gradient(rgba(240,246,254,.72), rgba(205,220,247,.6));
   --cl-gel-deep: linear-gradient(#527d3f 0%, #4b7737 49%, #3a6825 51%, #4d7c38 100%);
@@ -1609,7 +1621,8 @@ input[type="range"].slider:not(#cl) { background-color: #dbe6ee; --slider-fill-b
     var(--cl-grass-field) left bottom / auto 31% repeat-x,
     var(--cl-hills) center bottom / 100% 56% no-repeat,
     var(--cl-clouds) left top / 1400px auto repeat-x,
-    linear-gradient(#0d1533, #1b2758 30%, #2f4285 52%, #4a5fa6 62%, #245a33);
+    var(--cl-sky);
+  --cl-sky: linear-gradient(#0d1533, #1b2758 30%, #2f4285 52%, #4a5fa6 62%, #245a33);
   --cl-glass: linear-gradient(rgba(16,58,100,.66), rgba(9,40,76,.70) 55%, rgba(10,48,30,.72));
   --cl-glass-top: linear-gradient(rgba(16,58,100,.66), rgba(9,40,76,.70));
   --cl-gel-deep: linear-gradient(#527d3f 0%, #4b7737 49%, #3a6825 51%, #4d7c38 100%);
@@ -1657,3 +1670,37 @@ body:not(.is-mobile):not(#cl) .workspace-sidedock-vault-profile {
   border-radius: 0 14px 0 0;
   background: var(--cl-glass-top);
 }
+/* --- phone and tablet sidebars: the same sky and meadow (Style Settings can turn it off; Plain background does too) --- */
+body.is-mobile:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer:not(#cl) {
+  --cl-side: left; --cl-hillgrass: 45%;
+  background:
+    var(--cl-glass),
+    var(--cl-orb-big) var(--cl-side) 150px bottom calc(53% - 72px) / 120px auto no-repeat,
+    var(--cl-orb) var(--cl-side) 190px top 70px / 44px auto no-repeat,
+    var(--cl-orb) var(--cl-side) 30px top 140px / 30px auto no-repeat,
+    var(--cl-orb) var(--cl-side) 228px top 196px / 50px auto no-repeat,
+    var(--cl-orb) var(--cl-side) 252px top 300px / 26px auto no-repeat,
+    var(--cl-orb) var(--cl-side) 40px top 250px / 54px auto no-repeat,
+    var(--cl-orb) var(--cl-side) 380px top 130px / 40px auto no-repeat,
+    var(--cl-orb) var(--cl-side) 350px top 330px / 46px auto no-repeat,
+    var(--cl-grass-hill) var(--cl-side) bottom / 340px var(--cl-hillgrass) no-repeat,
+    var(--cl-grass-field) var(--cl-side) bottom / auto 31% repeat-x,
+    var(--cl-hills) var(--cl-side) bottom / 1400px 56% no-repeat,
+    var(--cl-clouds) left top / 1400px auto repeat-x,
+    var(--cl-sky);
+}
+body.is-mobile:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer.mod-secondary:not(#cl) { --cl-side: right; --cl-hillgrass: 34%; }
+body.is-mobile:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer :is(.workspace-drawer-inner, .workspace-drawer-active-tab-container, .workspace-leaf):not(#cl) { background: transparent; }
+/* small grey text sits straight on the picture: darker in light mode, lighter in dark */
+body.is-mobile.theme-light:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer { --text-muted: #17334f; --text-faint: #17334f; --nav-heading-color-collapsed: #17334f; --nav-heading-color-collapsed-hover: #14304f; }
+body.is-mobile.theme-dark:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer { --text-muted: #d6e7f4; --text-faint: #d6e7f4; --nav-heading-color-collapsed: #c6dcee; --nav-heading-color-collapsed-hover: #deeefa; }
+/* lists fade out at the foot by themselves, since there is no flat colour to fade into */
+body.is-mobile:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer .workspace-leaf-content:not(#cl)::after { content: none; }
+body.is-mobile:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer .workspace-leaf-content > .view-content:not(#cl) { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 40px); mask-image: linear-gradient(to top, transparent 0, #000 40px); }
+/* open pane picker: a normal soft shadow, not a glow in the old flat colour */
+body.is-phone:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer .workspace-drawer-tab-options:not(.is-collapsed) .workspace-drawer-tab-options-list:not(#cl) { box-shadow: 0 1px 10px rgba(0, 30, 60, 0.3); }
+body.is-phone:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer .workspace-drawer-tab-options.is-collapsed .workspace-drawer-tab-options-list:not(#cl) { box-shadow: none; }
+/* button row under a list (Obsidian 1.15, and plugin panes): a plain pill, like the pane picker below it */
+body.is-mobile:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer .nav-header:not(.mod-no-buttons) > .nav-buttons-container:not(#cl) { width: calc(100% - 24px); margin-inline: 12px; background: var(--interactive-normal); border-radius: 26px; }
+body.is-mobile:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer .nav-header:not(.mod-no-buttons) > .nav-buttons-container:not(#cl)::after { content: none; }
+body.is-mobile:not(.cl-no-mobile-land, .cl-plain-bg) .workspace-drawer .nav-header:not(.mod-no-buttons) ~ .view-content .nav-files-container:not(#cl) { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 40px); mask-image: linear-gradient(to top, transparent 0, #000 40px); }
